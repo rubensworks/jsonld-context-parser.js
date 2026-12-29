@@ -134,14 +134,14 @@ Tried mapping ${key} to ${JSON.stringify(keyValue)}`, ERROR_CODES.KEYWORD_REDEFI
         }
 
         // Error if we try to alias to an illegal keyword
-        if (Util.ALIAS_RANGE_BLACKLIST.indexOf(Util.getContextValueId(keyValue)) >= 0) {
+        const keyValueId = Util.getContextValueId(keyValue);
+        if (keyValueId !== null && Util.ALIAS_RANGE_BLACKLIST.indexOf(keyValueId) >= 0) {
           throw new ErrorCoded(`Aliasing to certain keywords is not allowed.
 Tried mapping ${key} to ${JSON.stringify(keyValue)}`, ERROR_CODES.INVALID_KEYWORD_ALIAS);
         }
 
         // Error if this term was marked as prefix as well
-        if (keyValue && Util.isPotentialKeyword(Util.getContextValueId(keyValue))
-          && keyValue['@prefix'] === true) {
+        if (keyValue && Util.isPotentialKeyword(keyValueId) && keyValue['@prefix'] === true) {
           throw new ErrorCoded(`Tried to use keyword aliases as prefix: '${key}': '${JSON.stringify(keyValue)}'`,
             ERROR_CODES.INVALID_TERM_DEFINITION);
         }

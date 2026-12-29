@@ -767,6 +767,13 @@ describe('JsonLdContextNormalized', () => {
         expect(context.compactIri('http://ex.org/abc', true)).toBe('http://ex.org/abc');
       });
 
+      it('ignores a term without an @id when the IRI starts with null', () => {
+        const context = new JsonLdContextNormalized({
+          myterm: { '@type': '@id' },
+        });
+        expect(context.compactIri('null:example', true)).toBe('null:example');
+      });
+
       it('when @vocab applies', async () => {
         const context = new JsonLdContextNormalized({
           '@vocab': 'http://ex.org/',

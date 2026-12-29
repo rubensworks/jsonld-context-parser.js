@@ -49,6 +49,19 @@ describe('Util', () => {
     });
   });
 
+  describe('#getContextValueId', () => {
+    it('returns the string or the @id of a term definition', () => {
+      expect(Util.getContextValueId('http://ex.org/')).toBe('http://ex.org/');
+      expect(Util.getContextValueId({ '@id': 'http://ex.org/' })).toBe('http://ex.org/');
+    });
+
+    it('returns null for a null term or an absent or null @id', () => {
+      expect(Util.getContextValueId(null)).toBeNull();
+      expect(Util.getContextValueId({ '@type': '@id' })).toBeNull();
+      expect(Util.getContextValueId({ '@id': null })).toBeNull();
+    });
+  });
+
   describe('#isPotentialKeyword', () => {
     it('should be true for potential keywords', async () => {
       expect(Util.isPotentialKeyword('@id')).toBeTruthy();

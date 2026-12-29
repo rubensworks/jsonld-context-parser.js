@@ -150,7 +150,7 @@ export class JsonLdContextNormalized {
       const value = this.contextRaw[key];
       if (value && !Util.isPotentialKeyword(key)) {
         const contextIri = Util.getContextValueId(value);
-        if (iri.startsWith(contextIri)) {
+        if (contextIri !== null && iri.startsWith(contextIri)) {
           const suffix = iri.substr(contextIri.length);
           if (!suffix) {
             if (vocab) {

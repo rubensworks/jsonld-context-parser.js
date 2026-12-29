@@ -140,14 +140,14 @@ export class Util {
   /**
    * From a given context entry value, get the string value, or the @id field.
    * @param contextValue A value for a term in a context.
-   * @return {string} The id value, or null.
+   * @return {string|null} The id value, or null.
    */
-  public static getContextValueId(contextValue: any): string {
+  public static getContextValueId(contextValue: any): string | null {
     if (contextValue === null || typeof contextValue === 'string') {
       return contextValue;
     }
     const id = contextValue['@id'];
-    return id ? id : <any> null;
+    return id ? id : null;
   }
 
   /**
